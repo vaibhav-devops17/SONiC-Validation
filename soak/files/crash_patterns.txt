@@ -1,0 +1,9 @@
+# Any syslog line (any severity) matching one of these case-insensitive regular expressions
+# during the run makes the syslog check FAIL.
+segfault
+Out of memory
+Killed process
+SAI_STATUS_FAILURE
+kernel panic
+orchagent.*(exited|terminated|died)
+syncd.*(exited|terminated|died)

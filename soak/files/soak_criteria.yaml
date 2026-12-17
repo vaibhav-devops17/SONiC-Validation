@@ -1,0 +1,50 @@
+# Soak pass/review/fail thresholds. Every threshold used by the verdict lives here.
+# Units: minutes (min), seconds (s), MB (1 MB = 1,000,000 bytes), percent (%).
+# DUT memory samples are stored in MiB (as Linux reports them) and converted to MB for the verdict.
+# The values are copied into run_plan.json at the start of a run, so a resumed run keeps them.
+
+windows:
+  # T0 = traffic start. Samples before T0 + settle_min are charted but not used for trends.
+  settle_min: 15
+  # Memory "Start" = median of samples in [T0 + settle_min, T0 + settle_min + start_window_min).
+  start_window_min: 15
+  # Memory "End" = median of samples in the last end_window_min before T_stop.
+  end_window_min: 15
+  # Fewer steady-window samples than this makes a memory row REVIEW.
+  min_steady_samples: 6
+
+final_counter_read:
+  # Final Ixia counters are read repeatedly until two reads interval_s apart match.
+  interval_s: 5
+  timeout_s: 60
+
+evidence:
+  # REVIEW when more than this share of planned DUT samples is missing.
+  max_missing_samples_pct: 5
+  # REVIEW when two consecutive DUT samples are further apart than this.
+  max_sample_gap_min: 10
+
+traffic:
+  # Lost frames = Tx frames - Rx frames on final stopped counters. Must be exactly 0.
+  max_lost_frames: 0
+
+memory:
+  # Per container / watched process: FAIL when growth reaches EITHER limit.
+  fail_growth_mb: 50
+  fail_growth_pct: 20
+  # Per container / watched process: REVIEW when the steady-window trend is above this.
+  review_rate_mb_per_h: 5
+  # System: FAIL when available memory drops below this share of total memory.
+  system_min_available_pct: 15
+  # System: REVIEW when used memory trend is above this.
+  system_review_rate_mb_per_h: 20
+
+queues:
+  # Expected egress unicast queue per DSCP value sent by the traffic generator.
+  dscp_to_queue:
+    3: 3
+    8: 0
+  # Queue drops on these queues FAIL; drops on any other queue are REVIEW.
+  lossless_queues: [3]
+  # Minimum share of a class's received frames that must be counted on its expected queue.
+  min_mapped_share_pct: 99

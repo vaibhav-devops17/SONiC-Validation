@@ -1,0 +1,8 @@
+# Syslog lines matching a regular expression in this file are not counted as REVIEW items.
+# One case-insensitive regular expression per line. Every pattern MUST have a reason comment
+# directly above it, for example:
+#
+#   # Reason: <why this message is harmless on this platform>, reviewed by <name> on <date>
+#   <regular expression>
+#
+# Crash patterns (crash_patterns.txt) are always reported even if they also match here.
