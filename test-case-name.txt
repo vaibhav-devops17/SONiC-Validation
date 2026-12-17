@@ -1,0 +1,24 @@
+# One path relative to /data/202511/tests per line.
+# Edit, add, remove, or reorder lines; prefix a line with # to disable it.
+# Every enabled file is eligible, including disruptive tests.
+# The batch stops if DUT health fails, new cores appear, or a file times out.
+
+vlan/test_vlan.py
+vlan/test_vlan_ping.py
+acl/test_acl.py
+fdb/test_fdb.py
+qos/test_qos_dscp_mapping.py
+qos/test_buffer.py
+qos/test_ecn_config.py
+
+bgp/test_bgp_update_timer.py
+bgp/test_bgp_speaker.py
+bgp/test_bgp_session.py
+bgp/test_bgp_route_neigh_learning.py
+bgp/test_bgp_command.py
+bgp/test_bgpmon.py
+bgp/test_frr_config_check.py
+route/test_default_route.py
+route/test_duplicate_route.py
+route/test_static_route.py
+bgp/test_bgp_port_disable.py

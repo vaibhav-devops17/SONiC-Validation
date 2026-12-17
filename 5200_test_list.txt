@@ -1,0 +1,20 @@
+# 5200 extra single-DUT tests (not in original list). Format: test_path | timeout_hours. Runs in line order.
+
+snappi_tests/pfc/test_pfc_pause_lossless_with_snappi.py | 3
+snappi_tests/pfc/warm_reboot/test_pfc_pause_lossless_warm_reboot.py | 3
+snappi_tests/bgp/test_bgp_scalability.py | 3
+snappi_tests/ecn/test_dequeue_ecn_with_snappi.py | 2
+snappi_tests/ecn/test_ecn_marking_with_snappi.py | 4
+snappi_tests/ecn/test_ecn_marking_with_pfc_quanta_variance_with_snappi.py | 3
+snappi_tests/qos/test_ipip_packet_reorder_with_snappi.py | 2
+snappi_tests/pfcwd/test_pfcwd_runtime_traffic_with_snappi.py | 2
+snappi_tests/pfcwd/test_pfcwd_burst_storm_with_snappi.py | 2
+snappi_tests/pfcwd/test_pfcwd_a2a_with_snappi.py | 3
+snappi_tests/pfcwd/test_pfcwd_m2o_with_snappi.py | 3
+snappi_tests/reboot/test_cold_reboot.py | 2
+snappi_tests/reboot/test_soft_reboot.py | 2
+snappi_tests/reboot/test_fast_reboot.py | 2
+snappi_tests/reboot/test_warm_reboot.py | 2
+snappi_tests/lacp/test_add_remove_link_physically.py | 2
+snappi_tests/lacp/test_lacp_timers_effect.py | 2
+
